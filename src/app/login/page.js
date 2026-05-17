@@ -33,7 +33,14 @@ export default function LoginPage() {
 
       const data = await loginRequest(form);
 
-      login(data.user, data.token);
+      localStorage.setItem("token", data.token);
+
+      localStorage.setItem(
+        "user",
+        JSON.stringify(data.user)
+      );
+      
+      login(data);
 
       router.push("/dashboard");
     } catch (error) {

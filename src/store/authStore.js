@@ -1,3 +1,5 @@
+"use client";
+
 import { create } from "zustand";
 
 const useAuthStore = create((set) => ({
@@ -5,18 +7,16 @@ const useAuthStore = create((set) => ({
   token: null,
   isAuthenticated: false,
 
-  login: (user, token) => {
-    localStorage.setItem("token", token);
-
+  login: (data) =>
     set({
-      user,
-      token,
+      user: data.user,
+      token: data.token,
       isAuthenticated: true,
-    });
-  },
+    }),
 
   logout: () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("user");
 
     set({
       user: null,
