@@ -1,3 +1,35 @@
+// "use client";
+
+// import { create } from "zustand";
+
+// const useAuthStore = create((set) => ({
+//   user: null,
+//   token: null,
+//   isAuthenticated: false,
+
+//   login: (data) =>
+//     set({
+//       user: data.user,
+//       token: data.token,
+//       isAuthenticated: true,
+//     }),
+
+//   logout: () => {
+//     localStorage.removeItem("token");
+//     localStorage.removeItem("user");
+
+//     set({
+//       user: null,
+//       token: null,
+//       isAuthenticated: false,
+//     });
+//   },
+// }));
+
+// export default useAuthStore;
+
+
+
 "use client";
 
 import { create } from "zustand";
@@ -7,12 +39,31 @@ const useAuthStore = create((set) => ({
   token: null,
   isAuthenticated: false,
 
-  login: (data) =>
+  login: ({ user, token }) => {
+    localStorage.setItem("token", token);
+    localStorage.setItem("user", JSON.stringify(user));
+
     set({
-      user: data.user,
-      token: data.token,
+      user,
+      token,
       isAuthenticated: true,
-    }),
+    });
+  },
+
+  hydrate: () => {
+    if (typeof window === "undefined") return;
+
+    const token = localStorage.getItem("token");
+    const user = localStorage.getItem("user");
+
+    if (token && user) {
+      set({
+        token,
+        user: JSON.parse(user),
+        isAuthenticated: true,
+      });
+    }
+  },
 
   logout: () => {
     localStorage.removeItem("token");
