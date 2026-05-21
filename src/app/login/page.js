@@ -18,6 +18,8 @@ export default function LoginPage() {
 
   const [loading, setLoading] = useState(false);
 
+  const [error, setError] = useState("");
+
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -30,22 +32,20 @@ export default function LoginPage() {
 
     try {
       setLoading(true);
+      setError("");
 
       const data = await loginRequest(form);
 
-      localStorage.setItem("token", data.token);
-
-      localStorage.setItem(
-        "user",
-        JSON.stringify(data.user)
-      );
-      
       login(data);
 
       router.push("/dashboard");
     } catch (error) {
       console.error(error);
-      alert(error.response?.data?.error || "Login error");
+
+      setError(
+        error?.error ||
+          "Invalid credentials"
+      );
     } finally {
       setLoading(false);
     }
@@ -76,9 +76,22 @@ export default function LoginPage() {
         <br />
         <br />
 
-        <button type="submit">
+        <button
+          type="submit"
+          disabled={loading}
+        >
           {loading ? "Loading..." : "Login"}
         </button>
+
+        {error && (
+          <>
+            <br />
+            <br />
+            <p style={{ color: "red" }}>
+              {error}
+            </p>
+          </>
+        )}
       </form>
     </div>
   );

@@ -1,23 +1,40 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+
 import useAuthStore from "../../store/authStore";
 
-export default function ProtectedRoute({ children }) {
+export default function ProtectedRoute({
+  children,
+}) {
   const router = useRouter();
 
-  const isAuthenticated = useAuthStore(
-    (state) => state.isAuthenticated
-  );
+  const {
+    isAuthenticated,
+    hydrate,
+  } = useAuthStore();
+
+  const [loading, setLoading] =
+    useState(true);
 
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    hydrate();
+
+    const token =
+      localStorage.getItem("token");
 
     if (!token) {
       router.push("/login");
+    } else {
+      setLoading(false);
     }
-  }, [router]);
+  }, [hydrate, router]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
   if (!isAuthenticated) {
     return null;

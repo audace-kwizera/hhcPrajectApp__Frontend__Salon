@@ -34,7 +34,7 @@
 
 import { create } from "zustand";
 
-const useAuthStore = create((set) => ({
+const useAuthStore = create((set, get) => ({
   user: null,
   token: null,
   isAuthenticated: false,
@@ -50,11 +50,16 @@ const useAuthStore = create((set) => ({
     });
   },
 
-  hydrate: () => {
-    if (typeof window === "undefined") return;
+hydrate: () => {
+  if (typeof window === "undefined")
+    return;
 
-    const token = localStorage.getItem("token");
-    const user = localStorage.getItem("user");
+  try {
+    const token =
+      localStorage.getItem("token");
+
+    const user =
+      localStorage.getItem("user");
 
     if (token && user) {
       set({
@@ -63,7 +68,17 @@ const useAuthStore = create((set) => ({
         isAuthenticated: true,
       });
     }
-  },
+  } catch (error) {
+    console.error(
+      "Hydration error",
+      error
+    );
+
+    localStorage.removeItem("token");
+
+    localStorage.removeItem("user");
+  }
+},
 
   logout: () => {
     localStorage.removeItem("token");
