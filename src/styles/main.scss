@@ -1,0 +1,64 @@
+/* ================================
+   CORE
+================================ */
+
+@import "./core/variables";
+@import "./core/functions";
+@import "./core/mixins";
+@import "./core/placeholders";
+@import "./core/breakpoints";
+
+/* ================================
+   BASE
+================================ */
+
+@import "./base/reset";
+@import "./base/globals";
+@import "./base/typography";
+@import "./base/animations";
+
+/* ================================
+   LAYOUT
+================================ */
+
+@import "./layout/dashboard";
+@import "./layout/sidebar";
+@import "./layout/topbar";
+@import "./layout/navigation";
+@import "./layout/grid";
+
+/* ================================
+   COMPONENTS
+================================ */
+
+@import "./components/buttons";
+@import "./components/cards";
+@import "./components/forms";
+@import "./components/tables";
+@import "./components/badges";
+@import "./components/modals";
+@import "./components/widgets";
+
+/* ================================
+   PAGES
+================================ */
+
+@import "./pages/login";
+@import "./pages/dashboard";
+@import "./pages/appointments";
+@import "./pages/clients";
+@import "./pages/inventory";
+@import "./pages/analytics";
+
+/* ================================
+   THEMES
+================================ */
+
+@import "./themes/dark";
+@import "./themes/light";
+
+/* ================================
+   VENDORS
+================================ */
+
+@import "./vendors/scrollbar";
