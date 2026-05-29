@@ -1,7 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import "./globals.scss";
 import "../styles/main.scss";
+import AppProvider from "../providers/AppProviders";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,7 +20,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body>{children}</body>
-    </html>
+      <body>
+        <AppProvider>
+          {children}
+        </AppProvider>
+      </body>
+    </html >
   );
 }

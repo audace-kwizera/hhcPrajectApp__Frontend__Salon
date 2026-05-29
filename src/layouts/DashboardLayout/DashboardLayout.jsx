@@ -1,9 +1,9 @@
 "use client";
 
-import ProtectedRoute from "../guards/ProtectedRoute";
+import ProtectedRoute from "../../components/guards/ProtectedRoute";
 
-import Sidebar from "./Sidebar";
-import Topbar from "./Topbar";
+import Sidebar from "../../components/navigation/Sidebar/Sidebar";
+import Topbar from "../../components/navigation/Topbar/Topbar";
 
 export default function DashboardLayout({
   children,
