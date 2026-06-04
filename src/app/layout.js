@@ -20,11 +20,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr">
-      <body>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable}`}
+      >
         <AppProvider>
           {children}
         </AppProvider>
       </body>
-    </html >
+    </html>
   );
 }

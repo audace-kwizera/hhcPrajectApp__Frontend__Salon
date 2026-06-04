@@ -1,93 +1,91 @@
-// "use client";
-
-// import { create } from "zustand";
-
-// const useAuthStore = create((set) => ({
-//   user: null,
-//   token: null,
-//   isAuthenticated: false,
-
-//   login: (data) =>
-//     set({
-//       user: data.user,
-//       token: data.token,
-//       isAuthenticated: true,
-//     }),
-
-//   logout: () => {
-//     localStorage.removeItem("token");
-//     localStorage.removeItem("user");
-
-//     set({
-//       user: null,
-//       token: null,
-//       isAuthenticated: false,
-//     });
-//   },
-// }));
-
-// export default useAuthStore;
-
-
-
 "use client";
 
 import { create } from "zustand";
 
-const useAuthStore = create((set, get) => ({
+const STORAGE_KEYS = {
+  TOKEN: "hhc_salon_token",
+  USER: "hhc_salon_user",
+};
+
+const useAuthStore = create((set) => ({
   user: null,
   token: null,
   isAuthenticated: false,
+  isLoading: true,
 
   login: ({ user, token }) => {
-    localStorage.setItem("token", token);
-    localStorage.setItem("user", JSON.stringify(user));
+    localStorage.setItem(
+      STORAGE_KEYS.TOKEN,
+      token
+    );
+
+    localStorage.setItem(
+      STORAGE_KEYS.USER,
+      JSON.stringify(user)
+    );
 
     set({
       user,
       token,
       isAuthenticated: true,
+      isLoading: false,
     });
   },
 
-hydrate: () => {
-  if (typeof window === "undefined")
-    return;
+  hydrate: () => {
+    if (typeof window === "undefined")
+      return;
 
-  try {
-    const token =
-      localStorage.getItem("token");
+    try {
+      const token = localStorage.getItem(
+        STORAGE_KEYS.TOKEN
+      );
 
-    const user =
-      localStorage.getItem("user");
+      const user = localStorage.getItem(
+        STORAGE_KEYS.USER
+      );
 
-    if (token && user) {
-      set({
-        token,
-        user: JSON.parse(user),
-        isAuthenticated: true,
-      });
+      if (token && user) {
+        set({
+          token,
+          user: JSON.parse(user),
+          isAuthenticated: true,
+        });
+      }
+    } catch (error) {
+      console.error(
+        "Hydration error",
+        error
+      );
+
+      localStorage.removeItem(
+        STORAGE_KEYS.TOKEN
+      );
+
+      localStorage.removeItem(
+        STORAGE_KEYS.USER
+      );
     }
-  } catch (error) {
-    console.error(
-      "Hydration error",
-      error
-    );
 
-    localStorage.removeItem("token");
-
-    localStorage.removeItem("user");
-  }
-},
+    set({
+      isLoading: false,
+    });
+  },
 
   logout: () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    localStorage.removeItem(
+      STORAGE_KEYS.TOKEN
+    );
+
+    localStorage.removeItem(
+      STORAGE_KEYS.USER
+    );
 
     set({
       user: null,
       token: null,
       isAuthenticated: false,
+      isLoading: false,
     });
   },
 }));

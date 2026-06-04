@@ -1,25 +1,39 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+
 import useAuthStore from "@/store/authStore";
 
 export default function AppProvider({
   children,
 }) {
-  const hydrate = useAuthStore(
-    (state) => state.hydrate
-  );
+  const hydrate =
+    useAuthStore(
+      (state) => state.hydrate
+    );
 
-  const [mounted, setMounted] =
-    useState(false);
+  const isLoading =
+    useAuthStore(
+      (state) => state.isLoading
+    );
 
   useEffect(() => {
     hydrate();
-    setMounted(true);
   }, [hydrate]);
 
-  if (!mounted) {
-    return null;
+  if (isLoading) {
+    return (
+      <div
+        style={{
+          height: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        Chargement…
+      </div>
+    );
   }
 
   return children;
